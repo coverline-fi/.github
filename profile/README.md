@@ -18,7 +18,7 @@ Before you sign, every order shows what you pay, what you receive, when, and the
 **Lock → Trade → Settle → Claim**
 1. **Lock:** the writer locks 100% of the collateral in escrow (tokens for a call, cash for a put). No margin, no liquidation.
 2. **Trade:** buyers fill orders in lots from an on-chain order book.
-3. **Settle:** at expiry the series settles on a Chainlink price feed. If no report is close enough to expiry, settlement waits instead of using a stale price.
+3. **Settle:** at expiry the series settles on a Chainlink price feed (on the testnet: Chainlink reference price, copied daily to the testnet). In the first days after expiry only a report from the last hour before expiry is accepted, so settlement can wait; after that the latest report is used. Rules: https://coverlinefi.xyz/docs/rules/settlement
 4. **Claim:** holders receive the payout and writers get back the rest of the collateral.
 
 ## Links
@@ -40,10 +40,16 @@ Before you sign, every order shows what you pay, what you receive, when, and the
 - **Agents within limits:** an owner can let an agent trade within permissions, budgets and an expiry, enforced by the contract. Docs: https://coverlinefi.xyz/docs/developers/agents
 
 ## Issuer risk
-Stock Tokens are tokenized debt securities, not shares. Their issuer can pause the token, block an address or burn tokens. If escrowed tokens are burned, payouts are pro rata. Read the risks: https://coverlinefi.xyz/docs/risks
+Stock Tokens are tokenized debt securities.
+
+The Stock Token issuer controls its token contract. It can pause transfers, block any address, including the Coverline market, and burn tokens from any address. While a token is paused or the market is blocked, cancels, settlement payouts and claims for that token cannot move it and wait until the control is lifted. If the issuer burns tokens the market holds in escrow, the market holds less of that token than it owes, and writers and holders of positions on that token could receive less than shown, or nothing. USDG has its own issuer, which can pause it and freeze any address, including the Coverline market.
+
+Read the risks: https://coverlinefi.xyz/docs/risks
 
 ## Availability
-Not available in the US or to US persons, Canada, the United Kingdom or Switzerland, and not to investors in Cuba, Belarus, Iran, North Korea, Russia, Syria, Ukraine, South Sudan, Sudan, Myanmar or Venezuela. Further restrictions may apply. Nothing here is an offer or advice.
+Not available in the US or to US persons, Canada, the United Kingdom or Switzerland, and not to investors in Cuba, Belarus, Iran, North Korea, Russia, Syria, Ukraine, South Sudan, Sudan, Myanmar or Venezuela. Further restrictions may apply.
+
+Nothing here is an offer or advice.
 
 ## Contact
 - X: [@Coverlinefi_](https://x.com/Coverlinefi_)
